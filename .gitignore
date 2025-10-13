@@ -1,0 +1,8 @@
+.vscode/
+
+CMakeFiles/
+*.cmake
+CMakeCache.txt
+Makefile
+
+2q_cache
