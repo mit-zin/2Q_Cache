@@ -52,11 +52,9 @@ class cache_2q_t
     using KeyListIter = typename std::list<KeyT>::iterator;
 
     List_t fifo_in_;
-    //List_t lru_;
     std::list<KeyT> fifo_out_;
 
     std::unordered_map<KeyT, ListIter> hash_in_;
-    //std::unordered_map<KeyT, ListIter> hash_lru_;
     std::unordered_map<KeyT, KeyListIter> hash_out_;
 
     cache_lru_t<T, KeyT> lru_;
@@ -89,27 +87,12 @@ public:
 
         if (lru_.lookup_update(key))
             return true;
-        /*auto lru_iter = hash_lru_.find(key);
-        if (lru_iter != hash_lru_.end())
-        {
-            // found in lru
-
-            lru_.splice(lru_.begin(), lru_, lru_iter->second);
-            return true;
-        }*/
 
         if (hash_out_.find(key) != hash_out_.end())
         {
             // found in fifo_out, move to lru
 
             lru_.insert(key, slow_get_page);
-            /*if (lru_.size() == lru_size_)
-            {
-                hash_lru_.erase(lru_.back().first);
-                lru_.pop_back();
-            }
-            lru_.emplace_front(key, slow_get_page(key));
-            hash_lru_.emplace(key, lru_.begin());*/
             return false;
         }
 

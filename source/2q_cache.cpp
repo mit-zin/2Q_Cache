@@ -9,14 +9,14 @@ int slow_get_page(int key)
 
 int main()
 {
-    int num_of_elems, hits = 0;
-    size_t cache_size;
+    int hits = 0;
+    size_t num_of_elems, cache_size;
 
     std::cin >> cache_size >> num_of_elems;
 
     cache_2q_t<int, int> cache{cache_size};
 
-    for (int i = 0; i < num_of_elems; i++)
+    for (size_t i = 0; i < num_of_elems; i++)
     {
         int elem;
         std::cin >> elem;
