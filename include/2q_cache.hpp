@@ -82,10 +82,10 @@ public:
         if (!total_size_)
             return false;
 
-        if (hash_in_.contains(key)) // if in fifo_in, do nothing
+        if (hash_in_.contains(key)) // if found in fifo_in, do nothing
             return true;
 
-        if (lru_.lookup_update(key))
+        if (lru_.lookup_update(key)) // found in lru
             return true;
 
         if (hash_out_.find(key) != hash_out_.end())
@@ -104,6 +104,8 @@ public:
         }
         if (fifo_in_.size() == in_size_)
         {
+            // fifo_in is full
+
             insert_in_fifo_out(fifo_in_.back().first);
             hash_in_.erase(fifo_in_.back().first);
             fifo_in_.pop_back();
