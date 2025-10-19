@@ -31,6 +31,21 @@ template <typename T, typename F> int test_cache(test_data_t &test_data, F slow_
     return hits;
 }
 
+TEST(tests, size_1)
+{
+    test_data_t test_data =
+    {
+        1,
+        7,
+        {1, 2, 2, 3, 2, 3, 3},
+        2
+    };
+
+    int hits = test_cache<int>(test_data, slow_get_page_int);
+
+    EXPECT_EQ(hits, test_data.hits);
+}
+
 TEST(tests, zero_size)
 {
     test_data_t test_data =

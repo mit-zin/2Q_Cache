@@ -21,10 +21,10 @@ public:
 
     bool lookup_update(KeyT key)
     {
-        auto list_iter = hash_.find(key);
-        if (list_iter != hash_.end())
+        auto hit = hash_.find(key);
+        if (hit != hash_.end())
         {
-            list_.splice(list_.begin(), list_, list_iter->second);
+            list_.splice(list_.begin(), list_, hit->second);
             return true;
         }
         return false;
