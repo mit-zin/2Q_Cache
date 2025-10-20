@@ -1,0 +1,9 @@
+enable_testing()
+
+find_package(GTest REQUIRED)
+include(GoogleTest)
+
+add_executable(tests_2q_cache tests/tests_2q_cache.cpp)
+target_link_libraries(tests_2q_cache PRIVATE GTest::gtest_main)
+
+gtest_discover_tests(tests_2q_cache)

@@ -7,7 +7,7 @@
 struct page_t { char arr[256]; };
 
 int    slow_get_page_int   (int key) { return key; }
-float  slow_get_page_float (int key) { return (float)key; }
+float  slow_get_page_float (int key) { return static_cast<float>(key); }
 page_t slow_get_page_page_t(int key) { page_t p = {.arr = {key}}; return p;}
 
 struct test_data_t
@@ -31,7 +31,7 @@ template <typename T, typename F> int test_cache(test_data_t &test_data, F slow_
     return hits;
 }
 
-TEST(tests, size_1)
+TEST(e2e_tests, size_1)
 {
     test_data_t test_data =
     {
@@ -46,7 +46,7 @@ TEST(tests, size_1)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, zero_size)
+TEST(e2e_tests, zero_size)
 {
     test_data_t test_data =
     {
@@ -61,7 +61,7 @@ TEST(tests, zero_size)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, all_same)
+TEST(e2e_tests, all_same)
 {
     test_data_t test_data =
     {
@@ -76,7 +76,7 @@ TEST(tests, all_same)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, all_different)
+TEST(e2e_tests, all_different)
 {
     test_data_t test_data =
     {
@@ -91,7 +91,7 @@ TEST(tests, all_different)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, no_elems)
+TEST(e2e_tests, no_elems)
 {
     test_data_t test_data =
     {
@@ -106,7 +106,7 @@ TEST(tests, no_elems)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, max_size)
+TEST(e2e_tests, max_size)
 {
     test_data_t test_data =
     {
@@ -121,7 +121,7 @@ TEST(tests, max_size)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, full_cache_1)
+TEST(e2e_tests, full_cache_1)
 {
     test_data_t test_data =
     {
@@ -136,7 +136,7 @@ TEST(tests, full_cache_1)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, full_cache_2)
+TEST(e2e_tests, full_cache_2)
 {
     test_data_t test_data =
     {
@@ -151,7 +151,7 @@ TEST(tests, full_cache_2)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, float_data)
+TEST(e2e_tests, float_data)
 {
     test_data_t test_data =
     {
@@ -166,7 +166,7 @@ TEST(tests, float_data)
     EXPECT_EQ(hits, test_data.hits);
 }
 
-TEST(tests, page_t_data)
+TEST(e2e_tests, page_t_data)
 {
     test_data_t test_data =
     {

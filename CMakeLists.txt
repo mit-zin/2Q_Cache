@@ -10,13 +10,8 @@ add_executable(ideal_cache source/ideal_cache.cpp)
 
 include_directories(include)
 
-find_package(GTest)
+option(TESTS "Build tests" ON)
+if (TESTS)
+    add_subdirectory(tests)
+endif()
 
-enable_testing()
-
-add_executable(tests_2q_cache tests/tests_2q_cache.cpp)
-
-target_link_libraries(tests_2q_cache GTest::gtest_main)
-
-include(GoogleTest)
-gtest_discover_tests(tests_2q_cache)
